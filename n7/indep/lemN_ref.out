@@ -1,0 +1,46 @@
+(9, 2) (2,) r 5 e 13 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 2) (1, 1) r 5 e 14 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 1, 1) (2,) r 5 e 13 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 1, 1) (1, 1) r 5 e 14 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 3) (2,) r 5 e 16 #inv 400 forced 57 other group sizes {343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 3) (1, 1) r 5 e 16 #inv 400 forced 57 other group sizes {343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 2, 1) (2,) r 5 e 17 #inv 792 forced 57 other group sizes {49: 8, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 2, 1) (1, 1) r 5 e 18 #inv 792 forced 106 other group sizes {343: 2} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 1, 1, 1) (2,) r 5 e 17 #inv 3536 forced 400 other group sizes {49: 57, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 1, 1, 1) (1, 1) r 5 e 20 #inv 3536 forced 400 other group sizes {49: 57, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(10, 2) (2,) r 5 e 14 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 2) (1, 1) r 5 e 16 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 1, 1) (2,) r 5 e 14 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 1, 1) (1, 1) r 5 e 16 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 2) (3,) r 4 e 19 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 2) (2, 1) r 4 e 20 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 2) (1, 1, 1) r 4 e 21 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 1, 1) (3,) r 4 e 19 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 1, 1) (2, 1) r 4 e 20 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 1, 1) (1, 1, 1) r 4 e 21 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 3) (3,) r 4 e 24 #inv 400 forced 8 other group sizes {49: 1, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 3) (2, 1) r 4 e 24 #inv 400 forced 57 other group sizes {343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 3) (1, 1, 1) r 4 e 24 #inv 400 forced 57 other group sizes {343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(9, 2, 1) (3,) r 4 e 24 #inv 792 forced 57 other group sizes {49: 8, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 2, 1) (2, 1) r 4 e 26 #inv 792 forced 57 other group sizes {49: 8, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 2, 1) (1, 1, 1) r 4 e 27 #inv 792 forced 106 other group sizes {343: 2} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 1, 1, 1) (3,) r 4 e 24 #inv 3536 forced 400 other group sizes {49: 57, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 1, 1, 1) (2, 1) r 4 e 27 #inv 3536 forced 400 other group sizes {49: 57, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(9, 1, 1, 1) (1, 1, 1) r 4 e 30 #inv 3536 forced 400 other group sizes {49: 57, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(10, 2) (3,) r 4 e 20 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 2) (2, 1) r 4 e 22 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 2) (1, 1, 1) r 4 e 24 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 1, 1) (3,) r 4 e 20 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 1, 1) (2, 1) r 4 e 22 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(10, 1, 1) (1, 1, 1) r 4 e 24 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(7, 2) (4,) r 3 e 21 #inv 57 forced 8 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(7, 1, 1) (4,) r 3 e 21 #inv 106 forced 57 other group sizes {49: 1} direct N mod 7 [1, 1, 1, 1, 1, 1] OK
+(7, 3) (4,) r 3 e 27 #inv 400 forced 8 other group sizes {49: 1, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(7, 2, 1) (4,) r 3 e 27 #inv 792 forced 57 other group sizes {49: 8, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(7, 1, 1, 1) (4,) r 3 e 27 #inv 3536 forced 400 other group sizes {49: 57, 343: 1} direct N mod 7 [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] OK
+(1, 1) (1,) r 2 e 1 #inv 1 forced 0 other group sizes {1: 1} direct N mod 7 [1, 0, 0, 0, 0] CRITERION-FAILS
+(2, 2) (1,) r 3 e 4 #inv 8 forced 0 other group sizes {1: 8} direct N mod 7 [1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] CRITERION-FAILS
+(9, 2) (2,) r 7 e 13 #inv 57 forced 0 other group sizes {1: 2, 6: 1, 7: 1, 14: 3} direct N mod 7 [1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] CRITERION-FAILS
+(9, 2) (2,) r 8 e 13 #inv 57 forced 0 other group sizes {1: 2, 6: 1, 7: 7} direct N mod 7 [1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] CRITERION-FAILS
+(7, 2) (4,) r 6 e 21 #inv 57 forced 0 other group sizes {1: 57} direct N mod 7 [1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] CRITERION-FAILS
+(7, 2) (4,) r 7 e 21 #inv 57 forced 0 other group sizes {1: 57} direct N mod 7 [1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] CRITERION-FAILS

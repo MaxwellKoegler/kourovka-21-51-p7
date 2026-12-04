@@ -1,0 +1,16 @@
+3 (3,) 1 brute 1 mine 1 match True
+3 (3,) 2 brute 1 mine 1 match True
+3 (2, 1) 1 brute 8 mine 8 match True
+3 (2, 1) 2 brute 8 mine 8 match True
+3 (1, 1, 1) 1 brute 57 mine 57 match True
+3 (1, 1, 1) 2 brute 57 mine 57 match True
+4 (4,) 1 brute 1 mine 1 match True
+4 (4,) 2 brute 1 mine 1 match True
+4 (3, 1) 1 brute 8 mine 8 match True
+4 (3, 1) 2 brute 8 mine 8 match True
+4 (2, 2) 1 brute 8 mine 8 match True
+4 (2, 2) 2 brute 57 mine 57 match True
+4 (2, 1, 1) 1 brute 57 mine 57 match True
+4 (2, 1, 1) 2 brute 106 mine 106 match True
+4 (1, 1, 1, 1) 1 brute 400 mine 400 match True
+4 (1, 1, 1, 1) 2 brute 2850 mine 2850 match True

@@ -1,0 +1,4 @@
+(a) |I|=5: 6 triangular rotations, rank 6, for all u, delta: OK
+(a) control: 7 rotations of e_k - e_{k+1} have rank 6 (expected 6 < 7)
+(b) chain of length 4 exists for all 245 (I, N): True
+(b) control: (I,N) pairs with NO chain of length 5: 14 (must be > 0)

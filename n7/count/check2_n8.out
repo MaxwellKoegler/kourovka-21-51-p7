@@ -1,0 +1,6 @@
+check2.py with n = 8 (r = 8 - m)
+CHECK2 3 (7, 2) (3,) e 16 #inv 57 forced 0 groups [1, 1, 6, 7, 7] ... bad [6, 1, 1] FAIL
+CHECK2 3 (7, 3) (3,) e 21 #inv 400 forced 0 groups [1, 1, 6, 7, 7] ... bad [6, 1, 1] FAIL
+CHECK2 2 (9, 2) (2,) e 13 #inv 57 forced 1 groups [7, 7, 14, 14, 14] ... bad [] OK
+CHECK2 4 (7, 2) (4,) e 21 #inv 57 forced 1 groups [7, 7, 7, 7, 7] ... bad [] OK
+CHECK2 4 (7, 3) (4,) e 27 #inv 400 forced 1 groups [7, 7, 7, 7, 7] ... bad [] OK

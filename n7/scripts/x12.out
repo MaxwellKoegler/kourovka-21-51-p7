@@ -1,0 +1,8 @@
+X1 type (1, 1, 1) (dimV,dimSol,imageSpan)= (6, 0, 0) count 57
+X1 type (2, 1) (dimV,dimSol,imageSpan)= (6, 0, 0) count 8
+X1 type (2, 1) (dimV,dimSol,imageSpan)= (7, 0, 0) count 49
+X1 type (3,) (dimV,dimSol,imageSpan)= (6, 0, 0) count 1
+X1 type (3,) (dimV,dimSol,imageSpan)= (7, 0, 0) count 7
+X1 type (3,) (dimV,dimSol,imageSpan)= (8, 0, 0) count 49
+X2 full: (8, 0, 0)
+X2 control, only 3 points: (8, 4, 4)

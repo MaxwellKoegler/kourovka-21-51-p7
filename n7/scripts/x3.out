@@ -1,0 +1,6 @@
+good planes 1029 centralizer orbit reps 3
+uC (1, 1) (dimV,dimSol,span) (7, 0, 0) count 24
+uC (1, 1) (dimV,dimSol,span) (8, 0, 0) count 1176
+uC (2,) (dimV,dimSol,span) (7, 0, 0) count 24
+uC (2,) (dimV,dimSol,span) (8, 0, 0) count 1155
+uC (2,) (dimV,dimSol,span) (8, 1, 1) count 21

@@ -1,0 +1,41 @@
+CHECK2 2 (9, 2) (2,) e 13 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 2 (9, 2) (1, 1) e 14 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 2 (9, 1, 1) (2,) e 13 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 2 (9, 1, 1) (1, 1) e 14 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 2 (9, 3) (2,) e 16 #inv 400 forced 57 groups [343] ... bad [] OK
+CHECK2 2 (9, 3) (1, 1) e 16 #inv 400 forced 57 groups [343] ... bad [] OK
+CHECK2 2 (9, 2, 1) (2,) e 17 #inv 792 forced 57 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 2 (9, 2, 1) (1, 1) e 18 #inv 792 forced 106 groups [343, 343] ... bad [] OK
+CHECK2 2 (9, 1, 1, 1) (2,) e 17 #inv 3536 forced 400 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 2 (9, 1, 1, 1) (1, 1) e 20 #inv 3536 forced 400 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 2 (10, 2) (2,) e 14 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 2 (10, 2) (1, 1) e 16 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 2 (10, 1, 1) (2,) e 14 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 2 (10, 1, 1) (1, 1) e 16 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 3 (9, 2) (3,) e 19 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 3 (9, 2) (2, 1) e 20 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 3 (9, 2) (1, 1, 1) e 21 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 3 (9, 1, 1) (3,) e 19 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 3 (9, 1, 1) (2, 1) e 20 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 3 (9, 1, 1) (1, 1, 1) e 21 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 3 (9, 3) (3,) e 24 #inv 400 forced 8 groups [49, 343] ... bad [] OK
+CHECK2 3 (9, 3) (2, 1) e 24 #inv 400 forced 57 groups [343] ... bad [] OK
+CHECK2 3 (9, 3) (1, 1, 1) e 24 #inv 400 forced 57 groups [343] ... bad [] OK
+CHECK2 3 (9, 2, 1) (3,) e 24 #inv 792 forced 57 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 3 (9, 2, 1) (2, 1) e 26 #inv 792 forced 57 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 3 (9, 2, 1) (1, 1, 1) e 27 #inv 792 forced 106 groups [343, 343] ... bad [] OK
+CHECK2 3 (9, 1, 1, 1) (3,) e 24 #inv 3536 forced 400 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 3 (9, 1, 1, 1) (2, 1) e 27 #inv 3536 forced 400 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 3 (9, 1, 1, 1) (1, 1, 1) e 30 #inv 3536 forced 400 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 3 (10, 2) (3,) e 20 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 3 (10, 2) (2, 1) e 22 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 3 (10, 2) (1, 1, 1) e 24 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 3 (10, 1, 1) (3,) e 20 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 3 (10, 1, 1) (2, 1) e 22 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 3 (10, 1, 1) (1, 1, 1) e 24 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 4 (7, 2) (4,) e 21 #inv 57 forced 8 groups [49] ... bad [] OK
+CHECK2 4 (7, 1, 1) (4,) e 21 #inv 106 forced 57 groups [49] ... bad [] OK
+CHECK2 4 (7, 3) (4,) e 27 #inv 400 forced 8 groups [49, 343] ... bad [] OK
+CHECK2 4 (7, 2, 1) (4,) e 27 #inv 792 forced 57 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 4 (7, 1, 1, 1) (4,) e 27 #inv 3536 forced 400 groups [49, 49, 49, 49, 49] ... bad [] OK
+CHECK2 2 (2, 2, 1, 1) (2,) e 14 #inv 400 forced 0 groups [1, 1, 1, 1, 1] ... bad [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] FAIL

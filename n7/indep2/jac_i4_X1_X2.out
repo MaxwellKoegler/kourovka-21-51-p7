@@ -1,0 +1,27 @@
+X1 ((1, 1, 1), 6) configs 57 max #solutions 0 max image dim 0
+X1 ((2, 1), 6) configs 8 max #solutions 0 max image dim 0
+X1 ((2, 1), 7) configs 49 max #solutions 0 max image dim 0
+X1 ((3,), 6) configs 1 max #solutions 0 max image dim 0
+X1 ((3,), 7) configs 7 max #solutions 0 max image dim 0
+X1 ((3,), 8) configs 49 max #solutions 0 max image dim 0
+X1-control(iso T0..T2) ((1, 1, 1), 6) configs 57 max #solutions 1 max image dim 3
+X1-control(iso T0..T2) ((2, 1), 6) configs 8 max #solutions 1 max image dim 3
+X1-control(iso T0..T2) ((2, 1), 7) configs 49 max #solutions 0 max image dim 0
+X1-control(iso T0..T2) ((3,), 6) configs 1 max #solutions 1 max image dim 3
+X1-control(iso T0..T2) ((3,), 7) configs 7 max #solutions 0 max image dim 0
+X1-control(iso T0..T2) ((3,), 8) configs 49 max #solutions 0 max image dim 0
+X2 dimLambda=4 v=(4,) all 7: dimV=8 #sol=0 imgdim=0 image<=Lambda^perp:True
+X2 dimLambda=4 v=(4,) control: 3 points: dimV=8 #sol=8 imgdim=4 image<=Lambda^perp:False
+X2 dimLambda=4 v=(4,) control: 1 point: dimV=8 #sol=16 imgdim=4 image<=Lambda^perp:False
+X2 dimLambda=3 v=(3, 1) all 7: dimV=6 #sol=10 imgdim=1 image<=Lambda^perp:True
+X2 dimLambda=3 v=(3, 1) control: 3 points: dimV=6 #sol=13 imgdim=4 image<=Lambda^perp:False
+X2 dimLambda=3 v=(3, 1) control: 1 point: dimV=6 #sol=21 imgdim=4 image<=Lambda^perp:False
+X2 dimLambda=2 v=(2, 1, 1) all 7: dimV=4 #sol=6 imgdim=2 image<=Lambda^perp:True
+X2 dimLambda=2 v=(2, 1, 1) control: 3 points: dimV=4 #sol=6 imgdim=2 image<=Lambda^perp:True
+X2 dimLambda=2 v=(2, 1, 1) control: 1 point: dimV=4 #sol=12 imgdim=4 image<=Lambda^perp:False
+X2 dimLambda=2 v=(2, 2) all 7: dimV=4 #sol=6 imgdim=2 image<=Lambda^perp:True
+X2 dimLambda=2 v=(2, 2) control: 3 points: dimV=4 #sol=6 imgdim=2 image<=Lambda^perp:True
+X2 dimLambda=2 v=(2, 2) control: 1 point: dimV=4 #sol=12 imgdim=4 image<=Lambda^perp:False
+GCL(C=2,S=3,conic) all 7: dimV=6 #sol=0 imgdim=0
+GCL(C=2,S=3,conic) control: 3 points: dimV=6 #sol=1 imgdim=3
+orig-style X2 control: dimV=8 #sol=4 imgdim=4

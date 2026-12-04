@@ -1,0 +1,6 @@
+X3 rep 0  {(u_C type, span dim of alpha(V,V)): #configs} = {((1, 1), 0): 400, ((2,), 0): 393, ((2,), 1): 7}
+X3 rep 1  {(u_C type, span dim of alpha(V,V)): #configs} = {((1, 1), 0): 400, ((2,), 0): 393, ((2,), 1): 7}
+X3 rep 2  {(u_C type, span dim of alpha(V,V)): #configs} = {((1, 1), 0): 400, ((2,), 0): 393, ((2,), 1): 7}
+X3 rep 0 control {(u_C type, span dim of alpha(V,V)): #configs} = {((1, 1), 4): 400, ((2,), 4): 400}
+X3 rep 1 control {(u_C type, span dim of alpha(V,V)): #configs} = {((1, 1), 4): 400, ((2,), 4): 400}
+X3 rep 2 control {(u_C type, span dim of alpha(V,V)): #configs} = {((1, 1), 4): 400, ((2,), 4): 400}
