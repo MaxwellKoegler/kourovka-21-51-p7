@@ -1,0 +1,8 @@
+form 0: unipotent h preserving it: 117649; without fixed isotropic vector: 0
+form x2: unipotent h preserving it: 2401; without fixed isotropic vector: 0
+form 3x2: unipotent h preserving it: 2401; without fixed isotropic vector: 0
+form x2+y2: unipotent h preserving it: 49; without fixed isotropic vector: 0
+form x2+3y2: unipotent h preserving it: 49; without fixed isotropic vector: 0
+form x2+y2+z2: unipotent h preserving it: 49; without fixed isotropic vector: 0
+form x2+y2+3z2: unipotent h preserving it: 49; without fixed isotropic vector: 0
+control: x^2+y^2 on F_7^2 (dim 2 < 3) has isotropic nonzero vector: False

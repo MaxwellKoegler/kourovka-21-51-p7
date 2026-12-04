@@ -1,0 +1,2 @@
+non-collinear 4-subsets of PG(2,7): 391020; min number of secant lines = 4 (need >=4)
+control: 4 points with 3 collinear give exactly 4 secants; collinear sets give 1

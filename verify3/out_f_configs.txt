@@ -1,0 +1,2 @@
+dim S=2: upper-unitriangular u: 7; (u,S0) with orbit of 7 distinct proper subspaces: 42; triple intersections span S: 0; pairwise intersections span S: 0 (by (dim S, dim S_i): {})
+dim S=3: upper-unitriangular u: 343; (u,S0) with orbit of 7 distinct proper subspaces: 37044; triple intersections span S: 0; pairwise intersections span S: 12348 (by (dim S, dim S_i): {(3, 2): 12348})

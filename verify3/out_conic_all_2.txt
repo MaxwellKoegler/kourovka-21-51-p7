@@ -1,0 +1,2 @@
+number of nilpotent 3x3 over F_7: 16464 (expected 7^6 = 117649 )
+conic lemma, ALL unipotent v ( 16464 ) x projective l0 ( 57 ): {'pencil': 129360, None: 18816, 'conic': 790272}

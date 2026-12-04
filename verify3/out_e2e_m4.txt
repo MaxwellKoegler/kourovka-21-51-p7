@@ -1,0 +1,1 @@
+p=7 m=4 r=2 d=2..6: 379 nonzero planted beta, planted U non-invariant in 316, failures 0

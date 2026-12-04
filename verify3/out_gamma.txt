@@ -1,0 +1,8 @@
+gamma lemma p=7: admissible Delta with gamma: 19, without: 0
+Traceback (most recent call last):
+  File "verify3/check_small.py", line 331, in <module>
+    globals()["part_" + sys.argv[1]](*[int(x) for x in sys.argv[2:]])
+  File "verify3/check_small.py", line 30, in part_gamma
+    assert all((r[i] - r[k]) % p not in D | {0} for k in range(4) for i in range(k)), (p, D, g)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (5, {1}, 2)

@@ -1,0 +1,4 @@
+p=7: ternary quadratic forms without nontrivial zero: 0 (of 117649)
+p=5: ternary quadratic forms without nontrivial zero: 0 (of 15625)
+p=3: ternary quadratic forms without nontrivial zero: 0 (of 729)
+control: anisotropic BINARY forms over F_7: 126 (e.g. x^2+y^2: True )

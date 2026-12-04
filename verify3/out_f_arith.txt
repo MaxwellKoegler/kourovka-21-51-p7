@@ -1,0 +1,4 @@
+greedy thresholds: m=4,r=2 -> 6 (paper d>=6); m=2,r=4 -> 10 (paper d>=10); m=3,r=3 -> 9 (paper uses GCL argument for d>=8 instead)
+A2: w with Z noncyclic, exp Z>=49, k0>=2: [3, 4] ; types for w=3: [(2, 1)]
+m=2: max min(a,b) with a+b<=9: 4
+class 3 bookkeeping lam(Z)>=2, lam(S)>=3, lam(D)=lam(Z)+lam(S)<=5 forces (2,3): [(2, 3)]

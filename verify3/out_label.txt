@@ -1,0 +1,5 @@
+two 4-subsets of Z/7 always meet: True ( 35 subsets )
+max number of midpoints in a 3-subset of Z/7: 1
+Prop B label choice: 245 (I,N) cases, a good j exists in all; min over cases of longest chain = 4 (need >=4)
+control |N|=4 at p=7: min longest chain = 3
+control p=5, |N|=3: min longest chain = 3

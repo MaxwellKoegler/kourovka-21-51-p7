@@ -1,0 +1,8 @@
+m=2: 186 cases, worst hyp(ii) value 5
+m=3: 132 cases, worst hyp(ii) value 6
+m=4: 90 cases, worst hyp(ii) value 4
+interp total 408 cases, 0 failures
+control (7,) (3,) hyp(ii) max = 6  step-2 degree = 2
+control (7, 7) (2,) hyp(ii) max = 7  step-2 degree = 7
+control (7,) (4,) hyp(ii) max = 7  step-2 degree = 7
+control (6, 6) (2,) hyp(ii) max = 5  step-2 degree = 1

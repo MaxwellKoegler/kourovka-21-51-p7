@@ -1,0 +1,2 @@
+h(t)=h^t for t=0..6: 93 Jordan types, all equal
+control (8): D^7 != 0: True (so (i) fails and the binomial series needs u=7, 7!=0 mod 7)

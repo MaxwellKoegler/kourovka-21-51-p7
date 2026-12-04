@@ -1,0 +1,3 @@
+Lemma 3.3 support chains (|I|=5): triangular & rank 6 for all u,delta: True
+Lemma 3.3 (|I|=6): 7 distinct singleton supports -> rank 7: True
+arith: 7^6 > 7^5: True

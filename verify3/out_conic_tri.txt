@@ -1,0 +1,3 @@
+conic lemma, upper unitriangular v (343) x nonzero l0 (342): {None: 6174, 'pencil': 37044, 'conic': 74088}
+control: random invertible (non-unipotent) v, 2000 trials: violations found = 1458
+det[(1,i,i(i-1)/2)] = (1/2) prod (i_b - i_a) != 0 for all distinct triples in F_7: True

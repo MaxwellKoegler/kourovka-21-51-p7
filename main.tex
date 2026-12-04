@@ -1,0 +1,1074 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{maintheorem}{Main Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{propA}{Proposition A}
+\newtheorem*{propB}{Proposition B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{problem}{Problem 21.51 (Glauberman)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{theorem}{section}
+\numberwithin{equation}{section}
+
+\newcommand{\F}{\mathbb{F}_7}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lam}{\lambda}
+\newcommand{\gam}{\gamma}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\nsub}{\trianglelefteq}
+\newcommand{\Sb}{\overline{S}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\title{Normal abelian subgroups of order $7^6$ in finite $7$-groups}
+
+\author{Maxwell Koegler}
+\address{Independent researcher}
+\email{max.koeg@gmail.com}
+\author{Aaditya Sharma}
+\address{Independent researcher}
+\email{aadityasharma.ca@gmail.com}
+\author{Tyson Maddox}
+\address{Independent researcher}
+\email{tysonmaddox24@icloud.com}
+
+\date{\today}
+
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\begin{abstract}
+Problem~21.51 of the \emph{Kourovka Notebook}, posed by Glauberman, asks for
+which $n$ a finite $p$-group with an abelian (respectively elementary abelian)
+subgroup of order $p^n$ must have a normal abelian (respectively normal
+elementary abelian) subgroup of order $p^n$. Although the small and the large
+values of $n$ have been settled for some time, the Notebook still lists a window
+of three values in between as open for every $p>5$. We prove that both
+assertions hold for $p=7$ and $n=6$. Together with results of Konvisser and
+Jonah and counterexamples of Glauberman, this shows that for $p=7$ the answer is
+``yes'' for every $n\le 6$ and ``no'' for every $n\ge 8$, so $n=7$ is the only
+open case left for $p=7$. Following the framework that Gong, Chen and Li
+introduced for $p=5$, the proof adds three new ingredients: a self-contained
+replacement theorem in class two at $p=7$, which does not use the theorem of
+Konvisser and Jonah; a choice of labels showing that the seven conjugates of a
+suitable abelian subgroup generate a group of class at most four; and an
+exclusion of class four, in which the cyclic symmetry forces seven points of the
+projective plane over $\F$ onto a conic. The finite lemmas used in the proof were also checked by exact computation.
+\end{abstract}
+
+\subjclass[2020]{Primary 20D15; Secondary 20D30, 20F14}
+\keywords{finite $p$-groups, normal abelian subgroups, replacement theorems, Kourovka Notebook}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+Every finite $p$-group has a normal subgroup of each order dividing its own, so
+asking for a normal subgroup of a given order costs nothing; asking for it to be
+abelian is another matter entirely. The following problem, posed by
+G.~Glauberman in the 21st edition of the \emph{Kourovka Notebook}
+\cite[Problem~21.51]{KN}, asks exactly when an abelian subgroup of a given order
+forces a normal one. We quote it verbatim.
+
+\begin{problem}
+Let $p$ be a prime, and $P$ a finite $p$-group.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose that $P$ has an abelian subgroup of order $p^n$. For which $n$
+  does $P$ necessarily have a normal abelian subgroup of order~$p^n$?
+\item Suppose that $P$ has an elementary abelian subgroup of order~$p^n$. For
+  which $n$ does $P$ necessarily have a normal elementary abelian subgroup of
+  order $p^n$?
+\end{enumerate}
+\end{problem}
+
+The Notebook's comment on the problem reads as follows \cite[Problem~21.51]{KN}:
+\begin{quote}
+\small
+It is easy to see that for $p=2$, the answer to (b) is ``yes'' only for $n=1$.
+The answer to both questions is ``yes'' for $n<(p+2)/2$ (G.~Glauberman,
+J.~Algebra, 319, no.~2 (2008), 800--805), as well as for $n\le 5$ when
+$p\ne 2$ (M.~Konvisser, D.~Jonah, J.~Algebra, 34 (1975), 309--330). The answer
+to both questions is ``no'' for $n\ge (p+9)/2$ when $p\ge 5$ (for $p\ge 7$ due
+to G.~Glauberman, Contemp. Math., 524 (2010), 61--65; for $p=3,5$ due to
+Ya.~G.~Berkovich, J.~Algebra, 248, no.~2 (2002), 472--553). Thus, the only open
+cases for $p\ge 5$ are $n=6$ for $p=5$, and $n=(p+3)/2$, $(p+5)/2$, $(p+7)/2$
+for $p>5$.
+
+\emph{Comment of 2026}: The answer is ``yes'' for $p=5$ and $n=6$ for both
+parts (a) and (b) (L.~Gong, J.~Chen, B.~Li, Preprint, 2026,
+\url{https://arxiv.org/abs/2611.34205}).
+\end{quote}
+
+\subsection{Known results}
+From Konvisser and Jonah in 1975 to Glauberman in 2010, the question has been
+attacked from both ends. On the positive side, Konvisser and Jonah \cite{KJ}
+proved both assertions for odd $p$ and $n\le 5$ by a projective counting method,
+and Glauberman \cite{GlExist} proved both assertions for $n<(p+2)/2$, a range
+that grows with $p$. On the negative side, Berkovich \cite[Theorem~14.4]{Ber} constructed a group of order
+$5^{11}$ with an elementary abelian subgroup of order $5^7$ and no normal
+abelian subgroup of that order, and Glauberman \cite{Gl} constructed
+counterexamples for $p\ge 7$ at $n=(p+9)/2$; taking direct products with
+cyclic groups of order $p$ extends these to all larger $n$. What remains is the
+window in between, and that is where the recent progress lies: Gong, Chen and Li
+\cite{GCL} settled the last open case $n=6$ for $p=5$, in both parts.
+
+\subsection{The open cases for \texorpdfstring{$p=7$}{p=7}}
+For $p=7$ the Notebook's list of open cases $n=(p+3)/2,(p+5)/2,(p+7)/2$ reads
+$n=5,6,7$. This list is slightly too generous at $p=7$: the preceding sentence of
+the same comment records that the answer is ``yes'' for $n\le 5$ when $p\ne 2$
+(Konvisser--Jonah), so $n=5$ is already settled for $p=7$. Simply put, the
+genuinely open cases for $p=7$ were $n=6$ and $n=7$. For $p\ge 11$ one has
+$(p+3)/2\ge 7$, so the formula doesn't overlap the Konvisser--Jonah range, and
+the issue arises only at $p=7$.
+
+\subsection{Main results}
+
+\begin{maintheorem}
+Let $P$ be a finite $7$-group.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $P$ has an abelian subgroup of order $7^6$, then $P$ has a normal
+  abelian subgroup of order $7^6$.
+\item If $P$ has an elementary abelian subgroup of order $7^6$, then $P$ has a
+  normal elementary abelian subgroup of order $7^6$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{corollary}\label{cor:main}
+For $p=7$, both assertions of Problem~21.51 hold for every $n\le 6$ and fail for
+every $n\ge 8$. The only open case for $p=7$ is $n=7$.
+\end{corollary}
+
+\begin{proof}
+For $n\le 5$ both assertions hold for every odd $p$ by Konvisser and Jonah
+\cite{KJ}, and $n=6$ is the Main Theorem. For $n\ge 8=(p+9)/2$, let $G$ be Glauberman's $7$-group \cite{Gl} (see
+\cite[Problem~21.51]{KN}), which has an elementary abelian subgroup of order
+$7^8$ and no normal abelian subgroup of order $7^8$. Then $G\times C_7^{\,n-8}$
+has an elementary abelian subgroup of order $7^n$, and a normal abelian
+subgroup of order $7^n$ would project onto a normal abelian subgroup of $G$ of
+order at least $7^8$, which by \ref{F1} contains one of order exactly $7^8$, a
+contradiction. So both assertions fail (cf.\ \cite{GCL}).
+\end{proof}
+
+It is also worth noting that the proof of the Main Theorem does not use the
+result of Konvisser and Jonah, nor the case $n=5$: it uses the minimality of a counterexample only for the
+same value $n=6$ (applied to a maximal subgroup), together with the class-two
+replacement theorem (Proposition~A), which we prove from scratch. Konvisser and
+Jonah enter only in the Corollary.
+
+\subsection{What is taken from \texorpdfstring{\cite{GCL}}{[GCL]} and what is new}
+Naturally, the debt to \cite{GCL} is substantial. The overall strategy is that
+of Gong, Chen and Li for $p=5$, and we're glad to acknowledge it: the minimal
+counterexample, the orbit of $p$
+conjugates of an abelian subgroup normal in a maximal subgroup, the
+intersection filtration, the plane-cubic argument in class three, the use of
+one-parameter interpolation in class two, and the treatment of the abelian (as
+opposed to elementary abelian) case in class two. The class-three argument
+(Section~\ref{sec:class3}) and the abelian case of Proposition~A
+(Section~\ref{sec:A2}) are those of \cite{GCL}, with $5$ replaced by $7$.
+
+Since the $p$ conjugates are indexed by $\Z/p$ and the element that conjugates
+them advances every index by one, it helps to picture the seven conjugates at
+$p=7$ as the hours on a seven-hour clock, with that element turning the hand.
+Armed with the framework of \cite{GCL}, the work at $p=7$ comes down to three
+new parts, and the second and third of them are, at heart, statements about how
+that clock turns.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Proposition~A at $p=7$} (Section~\ref{sec:propA}): the class-two
+  replacement theorem for order $7^6$. Its elementary abelian case is
+  self-contained and independent of Konvisser--Jonah; \cite{GCL} uses a
+  theorem of Konvisser and Jonah (\cite[Theorem~2.3]{KJ}, as cited in \cite{GCL}) for $m=\dim T'\le 2$, whereas we treat $m=1,2$
+  directly. The case analysis differs from that of \cite{GCL}; it uses a
+  vanishing lemma for equivariant pairings (Lemma~\ref{lem:vanishing}), a
+  fixed-point form of the interpolation argument
+  (Lemma~\ref{lem:interp}), and a lemma on a single Jordan block of length~$7$
+  (Lemma~\ref{lem:block7}).
+\item \emph{The class bound} (Proposition~B, Section~\ref{sec:minimal}): the
+  fourth layer of the intersection filtration is central, so the group generated
+  by the seven conjugates has class at most $4$. The key step is a choice of
+  label (Lemma~\ref{lem:gamma}) that produces a chain of length four.
+\item \emph{The exclusion of class $4$} (Section~\ref{sec:class4}): the cyclic
+  symmetry forces the seven points attached to the conjugates onto a conic
+  (Lemma~\ref{lem:conic}), and either alternative (a pencil or a conic with no
+  three points collinear) contradicts the generation of the third term of the
+  lower central series by triple intersections.
+\end{enumerate}
+
+As far as we could determine (searches of arXiv and of other public sources in
+early December 2026), the case $p=7$ has not been treated before.
+
+\subsection{Organisation}
+The paper runs from linear algebra to group theory. Before the minimal
+counterexample is discussed, the class-two replacement theorem must be
+addressed: Section~\ref{sec:conv} fixes conventions, Section~\ref{sec:linalg}
+collects the linear algebra over $\F$ that the later sections rest on, and
+Section~\ref{sec:propA} proves Proposition~A. Section~\ref{sec:minimal} then
+sets up the minimal counterexample and proves Proposition~B, after which
+Sections~\ref{sec:class2}, \ref{sec:class3} and~\ref{sec:class4} exclude
+classes $\le 2$, $3$ and $4$ in turn. Section~\ref{sec:conclusion} concludes,
+and Appendix~\ref{app:checks} describes the exact computations used to check
+the finite lemmas.
+
+\section{Conventions and standard facts}\label{sec:conv}
+
+Throughout, $p=7$ and $k=\F$. Commutators are $[x,y]=x^{-1}y^{-1}xy$, left-normed:
+$[x_1,\dots,x_r]=[[x_1,\dots,x_{r-1}],x_r]$. We write $\gam_i$ for the terms of
+the lower central series and $\lam(X)=\log_7|X|$.
+
+Fix one of the two assertions of the Main Theorem. A subgroup is
+\emph{admissible} if it is abelian (case (a)) or elementary abelian (case (b)).
+Subgroups of admissible groups are admissible.
+
+We use the following standard facts.
+\begin{enumerate}[label=\textbf{(F\arabic*)},ref=(F\arabic*),leftmargin=3.2em]
+\item\label{F1} If $N\nsub P$ is a normal subgroup of a finite $p$-group, there
+  is a chain of subgroups that are normal in $P$, from $1$ to $N$, with factors
+  of order $p$. The same holds for an abelian $p$-group with an action of a
+  $p$-group $H$: it has an $H$-invariant series with factors of order $p$.
+  Similarly, a $p$-group acting linearly on a nonzero $k$-space fixes a nonzero
+  vector, and therefore preserves a complete flag
+  $F_1<F_2<\dots<F_d$; it acts trivially on each $F_i/F_{i-1}$.
+\item\label{F2} If $G=\langle X\rangle$, then $\gam_c(G)$ is generated modulo
+  $\gam_{c+1}(G)$ by the left-normed commutators $[x_1,\dots,x_c]$ with
+  $x_i\in X$ \cite[Kap.~III, \S1]{Hup}. Also $[\gam_i,\gam_j]\le\gam_{i+j}$.
+\item\label{F3} A $p$-group of class $<p$ is regular. In a regular $p$-group the
+  elements of order dividing $p$ form a subgroup \cite[Kap.~III, \S10, Hauptsatz~10.5]{Hup}.
+\item\label{F4} In a group of class $\le 2$ with $p$ odd, the elements of order
+  dividing $p$ form a characteristic subgroup of exponent dividing $p$. Indeed
+  $(xy)^p=x^py^p[y,x]^{p(p-1)/2}$ and $[y,x]^p=[y^p,x]$.
+\item\label{F5} (Chevalley--Warning \cite[Ch.~I, \S2]{Serre}) A quadratic form in
+  at least $3$ variables over a finite field has a nontrivial zero.
+\item\label{F6} In a $4$-dimensional space $L$, a nonzero $z\in\Lambda^2L$ with
+  $z\wedge z=0$ is decomposable: $z=x\wedge y$. The plane $\langle x,y\rangle
+  =\{w: w\wedge z=0\}$ is then determined by $z$.
+\end{enumerate}
+
+\section{Lemmas in linear algebra over \texorpdfstring{$\F$}{F7}}\label{sec:linalg}
+
+Throughout this section, $V$ and $W$ are finite-dimensional $k$-spaces with
+$d=\dim V$ and $m=\dim W$; $\beta\colon V\times V\to W$ is alternating bilinear;
+and $H$ is a finite $7$-group acting linearly on $V$ and $W$ such that $\beta$ is
+$H$-equivariant: $\beta(hx,hy)=h\beta(x,y)$. A subspace $U\subseteq V$ is
+\emph{isotropic} if $\beta(U,U)=0$. Put $N:=\ker(\beta\colon\Lambda^2V\to W)$;
+then $U$ is isotropic if and only if $\Lambda^2U\subseteq N$.
+
+For $h\in H$ we write $D=h_V-1$ and $E=h_W-1$. Both are nilpotent: $E^m=0$ and
+$D^d=0$.
+
+\begin{lemma}[greedy]\label{lem:greedy}
+Suppose $r\ge 1$ and $d\ge (m+1)(r-1)+1$. Then there is an $H$-invariant
+isotropic $r$-subspace.
+\end{lemma}
+
+\begin{proof}
+We build $H$-invariant isotropic subspaces $U_0=0<U_1<\cdots$ with
+$\dim U_j=j$. Put $C_j=\{x:\beta(x,U_j)=0\}$. It is $H$-invariant, contains
+$U_j$, and has dimension at least $d-mj$. If $d-mj>j$, choose $x\in C_j$ whose
+image in $C_j/U_j$ is nonzero and $H$-fixed \ref{F1}. Then $U_{j+1}=U_j+kx$ is
+isotropic and $H$-invariant. The condition $d-mj>j$ holds for every
+$j\le r-1$.
+\end{proof}
+
+\begin{lemma}[vanishing]\label{lem:vanishing}
+Let $x_0,y_0\in V$ generate Jordan blocks of $D$ of lengths $a$ and $b$
+(possibly the same block). If $i+j\ge\min(a,b)+m-1$, then
+$\beta(D^ix_0,D^jy_0)=0$.
+\end{lemma}
+
+\begin{proof}
+\step{Step 1.} From $\beta(hx,y)=h_W\beta(x,h^{-1}y)$ we get
+\[
+  \beta(Dx,y)=E\beta(x,h^{-1}y)+\beta\bigl(x,(h^{-1}-1)y\bigr).
+\]
+
+\step{Step 2.} On bilinear maps $\Phi$ define three operators:
+\[
+  (\mathcal{A}\Phi)(x,y)=E\Phi(x,h^{-1}y),\qquad
+  (\mathcal{B}\Phi)(x,y)=\Phi\bigl(x,(h^{-1}-1)y\bigr),\qquad
+  (\mathcal{D}\Phi)(x,y)=\Phi(Dx,y).
+\]
+Step~1 says $\mathcal{D}\beta=(\mathcal{A}+\mathcal{B})\beta$. The three
+operators pairwise commute: $\mathcal{D}$ acts on the first argument, while
+$\mathcal{A}$ and $\mathcal{B}$ act on the second argument and on the values.
+
+\step{Step 3.} Hence $\mathcal{D}^i\beta=(\mathcal{A}+\mathcal{B})^i\beta$, that is,
+\[
+  \beta(D^ix,y)=\sum_{e=0}^{i}\binom{i}{e}E^e\beta\bigl(x,h^{-e}(h^{-1}-1)^{i-e}y\bigr).
+\]
+
+\step{Step 4.} Terms with $e\ge m$ vanish. Since $h^{-1}-1=-h^{-1}D$, each
+surviving term involves $D^{i-e+j}y_0$ when $y=D^jy_0$. This vanishes once
+$i-(m-1)+j\ge b$.
+
+\step{Step 5.} Exchanging the roles of the two arguments ($\beta$ is
+alternating) gives the same bound with $a$ in place of $b$.
+\end{proof}
+
+\begin{lemma}[interpolation and fixed point]\label{lem:interp}
+Assume that some isotropic $r$-subspace exists $(r\ge 2)$, and that every
+$h\in H$ satisfies:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D^7=0$; and
+\item there is a Jordan basis $\{x^c_s=D^sx^c_0: 0\le s<a_c\}$ of $D$, where
+  $a_c$ is the length of the $c$-th block (we put $x^c_s:=0$ for $s\ge a_c$),
+  such that for every pair of distinct basis vectors $x^c_i\neq x^{c'}_j$ and
+  all integers $u,w\ge 0$ with $u+w\ge 7$ we have
+  $\beta(x^c_{i+u},x^{c'}_{j+w})=0$. Equivalently,
+  \[
+    \max\{u+w:\ \beta(x^c_{i+u},x^{c'}_{j+w})\neq 0\}\le 6 .
+  \]
+\end{enumerate}
+Then there is an $H$-invariant isotropic $r$-subspace.
+\end{lemma}
+
+\begin{proof}
+\step{Step 1: the one-parameter family $h(t)$.} Put
+$h(t)=\sum_{u=0}^{6}\binom{t}{u}D^u$, where
+$\binom{t}{u}=t(t-1)\cdots(t-u+1)/u!\in k[t]$. This requires $u!$ to be
+invertible in $k$, which holds since $u\le 6$. For $t\in\{0,\dots,6\}$ we have
+$h(t)=h^t$, by (i) and the binomial theorem.
+
+\step{Step 2: $h(t)$ preserves $N$.} For a pair of basis vectors,
+\[
+  \beta\bigl(h(t)x^c_i,h(t)x^{c'}_j\bigr)
+  =\sum_{u,w}\binom{t}{u}\binom{t}{w}\beta(x^c_{i+u},x^{c'}_{j+w}).
+\]
+By (ii) this is a polynomial in $t$ of degree at most $6$. Hence, for each
+$n\in N$, the polynomial $P_n(t):=\beta(\Lambda^2h(t)\,n)\in W[t]$ has degree at
+most $6$. It vanishes at $t=0,\dots,6$, because there
+$\beta(\Lambda^2h^t\,n)=h_W^t\beta(n)=0$. So $P_n=0$, which means that
+$\Lambda^2h(t)$ maps $N\otimes K$ into $N\otimes K$, where $K=k(t)$.
+
+\step{Step 3: Plücker coordinates.} Fix an $H$-invariant complete flag with
+adapted basis $e_1,\dots,e_d$ \ref{F1}. Each $D$ is strictly upper triangular,
+so $h(t)e_i\in e_i+\langle e_1,\dots,e_{i-1}\rangle\otimes K$. In the basis
+$e_J$ of $\Lambda^rV$ ($J$ an $r$-subset), ordered lexicographically,
+$\Lambda^rh(t)$ is upper unitriangular: replacing elements of $J$ by smaller ones
+gives a set that is lexicographically smaller.
+
+Let $\X\subseteq\Lambda^rV$ be the set of nonzero decomposable vectors $u$ (that
+is, the Plücker quadrics vanish at $u$) such that $\iota_\omega(u)\in N$ for all
+$\omega\in\Lambda^{r-2}V^*$. For decomposable $u$ spanning $U$, the contractions
+$\iota_\omega(u)$ span $\Lambda^2U$. So $\X$ consists exactly of the Plücker
+vectors of isotropic $r$-subspaces, and its defining equations are homogeneous
+with coefficients in $k$.
+
+\step{Step 4: a minimal point is fixed.} Choose $u\in\X(k)$ whose last nonzero
+coordinate (in lexicographic order) has the least possible index $q$, and
+normalise $u_q=1$. Let $h\in H$ and put $u(t)=\Lambda^rh(t)\,u$.
+\begin{itemize}
+\item By triangularity, $u(t)_q=1$ and $u(t)_J=0$ for $J>q$.
+\item $u(t)$ is decomposable. It is isotropic by Step~2, so it lies in $\X(K)$.
+\item If $u(t)$ is not constant, let $c_E$ $(E\ge 1)$ be its top coefficient as
+  a polynomial in $t$. It is nonzero and supported on indices $<q$. Comparing
+  top-degree coefficients in the homogeneous defining equations shows
+  $c_E\in\X(k)$. This contradicts the minimality of $q$.
+\end{itemize}
+So $u(t)$ is constant, and $u=u(1)=\Lambda^rh\,u$. Hence $hU=U$ for every
+$h\in H$, where $U$ is the subspace with Plücker vector $u$.
+\end{proof}
+
+\begin{lemma}[a single block of length $7$]\label{lem:block7}
+Suppose $m=3$ and $h_V$ is a single Jordan block of length $7$, with basis
+$x_s=D^sx_0$, $s=0,\dots,6$. Then $\beta(x_2,x_6)=\beta(x_3,x_5)=0$.
+\end{lemma}
+
+\begin{proof}
+\step{The cyclic basis.} We have $h^7=1+D^7=1$ on $V$, and $h_W^7=(1+E)^7=1$
+since $E^3=0$. So $v_i:=h^ix_0$ $(i\in\Z/7)$ is well defined. Because the
+matrix $\bigl(\binom{i}{l}\bigr)$ is unitriangular, the $v_i$ form a basis, and
+$x_k=\sum_i c_k(i)v_i$ for a unique function $c_k\colon\F\to\F$.
+
+\step{Claim: $c_k$ is a polynomial of degree at most $6-k$.} Let $\mathcal{P}$
+be the space of polynomials of degree at most $6-k$, viewed as functions on
+$\F$, and use the pairing $\langle c,l\rangle=\sum_{i\in\F}c(i)\binom{i}{l}$.
+Recall that $\sum_{i\in\F}i^N=0$ for $0\le N\le 5$, and $=-1$ for $N=6$.
+\begin{itemize}
+\item For $c\in\mathcal{P}$ and $l<k$, the product $c\cdot\binom{\cdot}{l}$ has
+  degree at most $5$, so $\langle c,l\rangle=0$.
+\item The map $c\mapsto(\langle c,l\rangle)_{l=k,\dots,6}$ is injective on
+  $\mathcal{P}$: if $c\ne 0$ has degree $\delta$, then for $l=6-\delta\ge k$ the
+  product has degree $6$ with nonzero leading coefficient, so
+  $\langle c,l\rangle\ne 0$.
+\item Comparing dimensions, some $c\in\mathcal{P}$ satisfies
+  $\langle c,l\rangle=\delta_{kl}$ for all $l$. By uniqueness, $c=c_k$.
+\end{itemize}
+
+\step{The computation.} We have $\beta(v_i,v_{i+s})=h_W^i\beta(v_0,v_s)
+=\sum_{e\le 2}\binom{i}{e}E^e\beta(v_0,v_s)$. Grouping unordered pairs
+$\{i,i+s\}$ with $s\in\{1,2,3\}$,
+\[
+  \beta(x_j,x_k)=\sum_{s=1}^{3}\sum_{e=0}^{2}E^e\beta(v_0,v_s)\cdot
+  \sum_{i\in\F}g_s(i)\binom{i}{e},
+\]
+where $g_s(i)=c_j(i)c_k(i+s)-c_j(i+s)c_k(i)$. The leading terms cancel, so
+$\deg g_s\le\deg c_j+\deg c_k-1$. That bound equals $3$ for $(j,k)=(2,6)$ and
+for $(j,k)=(3,5)$. Each inner sum is therefore a sum over $\F$ of a polynomial
+of degree at most $5$, which is $0$.
+\end{proof}
+
+\begin{lemma}[conic lemma]\label{lem:conic}
+Let $v$ be a unipotent linear map of $\F^3$, and let $\ell_0\ne 0$ be such that
+the projective points $[v^i\ell_0]$, $i=0,\dots,6$, are pairwise distinct. Then
+either all $v^i\ell_0$ lie in one $2$-dimensional subspace, or any three of
+them are linearly independent.
+\end{lemma}
+
+\begin{proof}
+Write $v=1+N$, so $N^3=0$ and $v^i\ell_0=\ell_0+iN\ell_0+\binom{i}{2}N^2\ell_0$.
+If $N^2\ell_0=0$, all of them lie in $\langle\ell_0,N\ell_0\rangle$. Otherwise
+$\ell_0,N\ell_0,N^2\ell_0$ are linearly independent (apply $N^2$ and then $N$
+to a dependence relation), and in that basis the coordinates of $v^i\ell_0$ are
+$(1,i,i(i-1)/2)$. For distinct $i_1,i_2,i_3$ the determinant is
+$\tfrac12\prod_{a<b}(i_b-i_a)\ne 0$ in $\F$.
+\end{proof}
+
+Thus in the second case the seven points lie on the conic
+$\{[1:t:t(t-1)/2]\}$, no three of them collinear.
+
+\begin{lemma}[label lemma]\label{lem:gamma}
+Let $\Delta\subseteq\Z/7\setminus\{0\}$ with $|\Delta|\le 2$ and
+$\Delta\cap(-\Delta)=\emptyset$. Then there is $\gam\ne 0$ with
+$\Delta\subseteq\{\gam,2\gam,3\gam\}$. Consequently $r_k:=k\gam$
+$(k=0,1,2,3)$ satisfies $r_i-r_k\notin\Delta\cup\{0\}$ for all $i<k$.
+\end{lemma}
+
+\begin{proof}
+If $|\Delta|\le 1$, take $\gam\in\Delta$ (or any $\gam$ if $\Delta=\emptyset$).
+If $\Delta=\{\alpha,e\alpha\}$, then $e\notin\{0,1,6\}$. If $e\in\{2,3\}$, take
+$\gam=\alpha$. If $e\in\{4,5\}$, take $\gam=4\alpha$, so that $\alpha=2\gam$ and
+$e\alpha\in\{\gam,3\gam\}$. For the consequence: for $i<k$,
+$r_i-r_k\in\{-\gam,-2\gam,-3\gam\}=\{6\gam,5\gam,4\gam\}$, which is disjoint from
+$\{0,\gam,2\gam,3\gam\}$.
+\end{proof}
+
+\section{Proposition A: class-two replacement at \texorpdfstring{$p=7$}{p=7}}\label{sec:propA}
+
+\begin{propA}
+Let a finite $7$-group $H$ act on a finite $7$-group $T$ of class at most $2$.
+If $T$ contains an admissible subgroup of order $7^6$, then it contains an
+$H$-invariant admissible subgroup of order $7^6$. This holds for either meaning
+of ``admissible''.
+\end{propA}
+
+\subsection{The elementary abelian case}\label{sec:A1}
+
+\step{Reduction to linear algebra.} By \ref{F4} we may replace $T$ by its
+characteristic subgroup of elements of order dividing $7$; so $T$ has exponent
+$7$. Put $W=T'$, $V=T/W$, $m=\dim W$ and $d=\dim V$. The commutator gives an
+$H$-equivariant alternating bilinear map $\beta\colon V\times V\to W$.
+\begin{itemize}
+\item If $m\ge 6$, an $H$-invariant $6$-dimensional subspace of $W$ \ref{F1} is
+  central and elementary abelian, and we are done.
+\item Let $m\le 5$ and $r=6-m$. The given subgroup $E_0$, multiplied by the
+  central subgroup $W$, is elementary abelian; its image in $V$ is an isotropic
+  subspace of dimension at least $r$. Conversely, the full preimage of an
+  $H$-invariant isotropic $r$-subspace is an $H$-invariant elementary abelian
+  subgroup of order $7^{r+m}=7^6$.
+\end{itemize}
+So it suffices to find an $H$-invariant isotropic $r$-subspace, knowing that some
+isotropic $r$-subspace exists.
+
+\step{$m=0$ or $m=5$.} Then $\beta=0$, respectively $r=1$, and any $H$-invariant
+$r$-subspace works \ref{F1}.
+
+\step{$m=1$.} Here $W=k$ carries the trivial action (a unipotent $1\times 1$
+matrix is trivial), so $\beta=\omega$ is an $H$-invariant alternating form, with
+radical $R$, say.
+\begin{itemize}
+\item Every isotropic subspace has dimension at most
+  $\rho:=\dim R+(d-\dim R)/2$, because $(U+R)/R$ is isotropic for the
+  nondegenerate form on $V/R$.
+\item By induction on $d$ we construct an $H$-invariant isotropic subspace of
+  dimension $\rho$. If $R\ne 0$, take an invariant line $L\subseteq R$ and pass
+  to $V/L$. If $R=0$, take an invariant line $L$, pass to $L^\perp/L$
+  (nondegenerate of dimension $d-2$), and pull back.
+\item Since $\rho\ge r=5$, the result contains an invariant $r$-subspace
+  \ref{F1}.
+\end{itemize}
+
+\step{$m=4$ $(r=2)$.} If $d\ge 6$, use Lemma~\ref{lem:greedy}. If $d\le 5$, every
+Jordan block has length $a\le 5$, so (i) of Lemma~\ref{lem:interp} holds. For
+(ii): within one block, nonzero values need $s+s'\le 2a-3\le 7$, and the source
+pair has $i+j\ge 1$; for two blocks, $s+s'\le a+b-2\le 3$. So
+Lemma~\ref{lem:interp} applies.
+
+\step{$m=3$ $(r=3)$.} Suppose first $d\ge 8$; here we use the argument of
+\cite{GCL}.
+\begin{itemize}
+\item Take a nonzero $H$-fixed $v$. Then $C=\ker\beta(v,-)$ has dimension at
+  least $d-3$, and $\beta$ induces an alternating map on $C/kv$. Choose an
+  invariant $4$-subspace $L$ of $C/kv$.
+\item Let $K=\ker(\Lambda^2L\to W)$. Then $\dim K\ge 3$, and
+  $q(z)=z\wedge z\in\Lambda^4L\cong k$ is an $H$-invariant quadratic form on $K$
+  ($H$ acts on $\Lambda^4L$ with determinant $1$).
+\item Some nonzero $H$-fixed $z$ has $q(z)=0$. If the radical of $q$ is nonzero,
+  take a fixed vector in it. Otherwise, if the fixed space $K^H$ were
+  anisotropic, it would be nondegenerate and $K=K^H\oplus(K^H)^\perp$; a nonzero
+  invariant complement would contain a fixed vector, which is impossible; so
+  $K=K^H$, and \ref{F5} gives a zero.
+\item By \ref{F6}, $z=x\wedge y$ spans an invariant isotropic plane of $L$. Its
+  preimage in $C$ is an invariant isotropic $3$-subspace (it contains $v$, and
+  $\beta(v,C)=0$).
+\end{itemize}
+If $d\le 7$, all blocks have length at most $7$, so (i) holds. For (ii):
+\begin{itemize}
+\item two blocks: $s+s'\le a+b-2\le 5$;
+\item one block of length $a\le 6$: by Lemma~\ref{lem:vanishing},
+  $\beta(x_s,x_{s'})=0$ once $s+s'\ge a+2$; so nonzero values have $s+s'\le 7$,
+  and the degree is at most $7-(i+j)\le 6$;
+\item one block of length $7$: Lemma~\ref{lem:vanishing} kills $s+s'\ge 9$, and
+  Lemma~\ref{lem:block7} kills $s+s'=8$.
+\end{itemize}
+So Lemma~\ref{lem:interp} applies.
+
+\step{$m=2$ $(r=4)$.} If $d\ge 10$, use Lemma~\ref{lem:greedy}. Let $d\le 9$.
+Suppose first that some $h\in H$ has a Jordan block of length at least $8$; its
+type is then $(8)$, $(9)$ or $(8,1)$.
+\begin{itemize}
+\item The $H$-invariant flag satisfies $DF_i\subseteq F_{i-1}$, so
+  $F_4\subseteq\ker D^4$.
+\item $\ker D^4$ is isotropic by Lemma~\ref{lem:vanishing} (with $m-1=1$):
+  for type $(8)$, $\ker D^4=\langle x_4,\dots,x_7\rangle$, where all index sums
+  are $\ge 9=a+1$; for type $(9)$, $\ker D^4=\langle x_5,\dots,x_8\rangle$, where
+  all sums are $\ge 11\ge 10$; for type $(8,1)$,
+  $\ker D^4=\langle x_4,\dots,x_7,y\rangle$, where $\beta(x_s,y)=0$ for
+  $s\ge 2=\min(8,1)+1$.
+\item So $F_4$ is an invariant isotropic $4$-subspace.
+\end{itemize}
+Otherwise every block has length at most $7$, so (i) holds. For (ii): within one
+block, Lemma~\ref{lem:vanishing} kills $s+s'\ge a+1$, where $a+1\le 8$; for two
+blocks, $a+b\le 9$ gives $\min(a,b)\le 4$, and Lemma~\ref{lem:vanishing} kills
+$s+s'\ge\min(a,b)+1\le 5$. So Lemma~\ref{lem:interp} applies.
+
+This proves the elementary abelian case of Proposition~A.
+
+\subsection{The abelian case}\label{sec:A2}
+This part is \cite[Section~5]{GCL} with $5$ replaced by $7$; every step there is
+valid for odd $p$.
+
+\step{Set-up.} Put $Z=Z(T)$, $V=T/Z$ and $w=\lam(Z)$. Let
+$\beta\colon V\times V\to Z$ be the induced alternating biadditive pairing. It has
+zero radical, so $\exp V\le\exp Z$. An abelian witness gives an isotropic
+subgroup of $V$ of order at least $7^{6-w}$.
+
+\step{Reduction.} If $w\ge 6$, use an $H$-invariant subgroup of $Z$ of order
+$7^6$ \ref{F1}. Otherwise put $k_0=6-w$. An $H$-invariant isotropic subgroup of
+$V$ of order at least $7^{k_0}$ has abelian preimage of order at least $7^6$,
+and \ref{F1} then gives one of order exactly $7^6$. If $k_0=1$, take an
+invariant subgroup of order $7$.
+
+\step{$Z$ cyclic.} The pairing is perfect, and $|U^\perp|=|V|/|U|$. Induction
+through an invariant $L$ of order $7$ and the quotient $L^\perp/L$ gives an
+invariant isotropic subgroup of order $\sqrt{|V|}$. That is the maximum possible
+order, so it is at least $7^{k_0}$.
+
+\step{$7V=0$.} Let $W$ be $Z[7]$ plus a trivial summand, so that $\dim W=w$. Let
+$G=V\times W$ with product $(v,z)(v',z')=(v+v',z+z'+\tfrac12\beta(v,v'))$.
+\begin{itemize}
+\item $G$ has exponent $7$ and class at most $2$, $H$ acts on it, and
+  $[(v,z),(v',z')]=(0,\beta(v,v'))$.
+\item Over the witness, $G$ contains an elementary abelian subgroup of order
+  $7^6$.
+\item Section~\ref{sec:A1} gives an invariant one. Its projection to $V$ is
+  invariant, isotropic, and of order at least $7^{6-w}$.
+\end{itemize}
+
+\step{$\exp V=7^e$ with $e\ge 2$ and $Z$ noncyclic.} Then $w\in\{3,4\}$ (recall
+that $w\ge 6$ and $w=5$, i.e.\ $k_0=1$, were settled in the Reduction step).
+\begin{itemize}
+\item The top cyclic factors of $V$ occur with multiplicity at least $2$;
+  otherwise $7^{e-1}x$ would lie in the radical.
+\item So $R=7^{e-1}V$ is characteristic, elementary of rank at least $2$, and
+  satisfies $\beta(R,V[7])=0$. In particular $R$ is isotropic. This settles
+  $w=4$.
+\item For $w=3$ we have $Z\cong C_{49}\times C_7$ and $e=2$. If $\rank R\ge 3$, we
+  are done. If $V[7]>R$, take the preimage in $V[7]$ of an invariant line of
+  $V[7]/R$. Otherwise $V\cong C_{49}\times C_{49}$, the pairing takes values in a
+  cyclic group of order $49$, and isotropic subgroups have order at most $49$.
+  This contradicts the witness.
+\end{itemize}
+This completes the proof of Proposition~A. \qed
+
+\section{The minimal counterexample and Proposition B}\label{sec:minimal}
+
+Let $P$ be a counterexample of least order, for the fixed assertion.
+
+\subsection{Set-up}\label{sec:31}
+Every admissible normal subgroup of $P$ has order at most $7^5$, by \ref{F1}.
+\begin{equation}\label{eq:31}
+\text{If $A\nsub P$ is admissible, then } |A|\le 7^5 .
+\end{equation}
+
+An admissible subgroup of order $7^6$ is proper in $P$ (otherwise $P$ itself would
+be a normal admissible subgroup of order $7^6$), so we may take a maximal subgroup
+$M$ containing one. By
+minimality, $M$ has an admissible $B\nsub M$ of order $7^6$. $B$ is not normal in
+$P$, so $N_P(B)=M$. Fix $g\in P\setminus M$ and put $B_i=B^{g^i}$ $(i\in\Z/7$;
+this is well defined since $g^7\in M)$. Then:
+\begin{itemize}
+\item the $B_i$ are distinct, contained in $M$, and normal in $M$;
+\item $Q:=B_0B_1\cdots B_6\nsub P$, and each $B_i\nsub Q$.
+\end{itemize}
+
+\subsection{The intersection filtration}\label{sec:32}
+\begin{itemize}
+\item For $\emptyset\ne I\subseteq\Z/7$ put $B_I=\bigcap_{i\in I}B_i$. These are
+  normal in $Q$, and $B_I^g=B_{I+1}$.
+\item Let $L_r$ be the product of all $B_I$ with $|I|=r$ $(L_8:=1)$. These are
+  normal in $P$, and $L_1=Q$.
+\item If $I\cap J\ne\emptyset$, then $[B_I,B_J]=1$, since both lie in the abelian
+  group $B_i$ for $i\in I\cap J$. Otherwise $[B_I,B_J]\le B_{I\cup J}$.
+\item Hence $[L_r,L_s]\le L_{r+s}$ and $\gam_r(Q)\le L_r$.
+\item Two $4$-subsets of $\Z/7$ meet, so $L_4$ is a product of pairwise
+  commuting admissible groups; hence $L_4$ is admissible, and it is normal in
+  $P$. By \eqref{eq:31}, $|L_4|\le 7^5$.
+\end{itemize}
+
+\subsection{The top layers}\label{sec:33}
+\begin{lemma}\label{lem:33}
+$L_5=L_6=L_7=:Z_0$, and $Z_0\le Z(Q)$.
+\end{lemma}
+
+\begin{proof}
+Write $\varphi\colon L_5\to\prod_iL_5/(L_5\cap B_i)$. This is a homomorphism
+($L_5\le L_4$ is abelian) with kernel $L_7$.
+
+\step{$L_5=L_6$.} Suppose some $B_I$ with $|I|=5$ is not contained in $L_6$, and
+pick $x\in B_I\setminus L_6$. Then $x\notin B_k$ for $k\notin I$.
+\begin{itemize}
+\item Write $I^c=\{u,u+\delta\}$. The element $y_k:=x^{g^{k\delta}}$ has
+  $\varphi$-support exactly $\{u+k\delta,\,u+(k+1)\delta\}$.
+\item For $k=5,4,\dots,0$, the coordinate $u+k\delta$ of $y_k$ lies outside the
+  supports of $y_{k+1},\dots,y_5$.
+\item Hence $|L_5:L_7|\ge 7^6>|L_4|$. This is impossible, so $L_5=L_6$.
+\end{itemize}
+
+\step{$L_6=L_7$.} The same argument with $|I|=6$ gives seven elements with
+distinct singleton supports, so $|L_6:L_7|\ge 7^7$, which is impossible.
+
+Finally, $L_7=\bigcap_iB_i$ lies in every abelian $B_i$, so it is central in
+$Q=\langle B_i\rangle$.
+\end{proof}
+
+\begin{remark}[exponent]\label{rem:exp}
+By Lemma~\ref{lem:33}, $\gam_5(Q)\le L_5=Z_0\le Z(Q)$, so $Q$ has class at most
+$5<7$. In case (b), $Q$ is generated by the elementary abelian groups $B_i$,
+hence by elements of order $7$, so by \ref{F3} it has exponent $7$. In
+particular, in case (b) every abelian subgroup of $Q$ is elementary abelian,
+hence admissible.
+\end{remark}
+
+\subsection{Proposition B}\label{sec:34}
+\begin{propB}
+$L_4\le Z(Q)$. Consequently $Q$ has class at most $4$.
+\end{propB}
+
+\begin{proof}
+Note that $[L_4,Q]\le L_5=Z_0\le Z(Q)$. So for $b\in Q$, the map
+$x\mapsto[x,b]$ is a homomorphism $L_4\to Z_0$, and $(x,b)\mapsto[x,b]$ is
+bimultiplicative. Suppose $[L_4,Q]\ne 1$. Then there are $I$ with $|I|=4$,
+$t\in B_I$ and $b'\in B_{j'}$ with $j'\notin I$ and $[t,b']\ne 1$.
+
+\step{Choice of the label $j$.} Let $\N=\{k\in I^c:[t,B_k]\ne 1\}$; it contains
+$j'$. Choose $j\in\N$ such that $\Delta:=(j-\N)\setminus\{0\}$ satisfies
+$\Delta\cap(-\Delta)=\emptyset$. This is always possible. If $|\N|\le 2$, any
+$j$ works. If $|\N|=3$, take $j$ not equal to the midpoint $(u+v)/2$ of the
+other two elements $u,v$; at most one element of a $3$-subset of $\Z/7$ is the
+midpoint of the other two. Note that $|\Delta|\le 2$.
+
+\step{The maps $f_s$.} Fix $b\in B_j$ with $[t,b]\ne 1$. Put
+$t_r=t^{g^r}\in B_{I+r}$ and $b_s=b^{g^s}\in B_{j+s}$. Define
+$f_s\colon L_4\to Z_0$ by $f_s(x)=[x,b_s]$. Then:
+\begin{itemize}
+\item $f_s(t_s)=[t,b]^{g^s}\ne 1$;
+\item if $f_s(t_r)\ne 1$, then $[t,B_{j+s-r}]\ne 1$, so $r-s\in j-\N$.
+\end{itemize}
+
+\step{The chain.} Lemma~\ref{lem:gamma} gives $r_0,\dots,r_3$ with
+$f_{r_k}(t_{r_i})=1$ for $i<k$. Put $A_{-1}:=L_4\cap Z(Q)$, on which every $f_s$
+is trivial, and $A_k:=A_{k-1}\langle t_{r_k}\rangle$. Then $f_{r_k}$ vanishes on
+$A_{k-1}$ but not at $t_{r_k}$. Hence $|L_4:L_4\cap Z(Q)|\ge 7^4$.
+
+\step{The contradiction.} $L_4\cap Z(Q)$ contains $[t,b]\ne 1$, so $|L_4|=7^5$,
+and $Z_0=L_4\cap Z(Q)$ has order $7$.
+\begin{itemize}
+\item Next, $C_Q(L_4)=L_4$. Otherwise $C_Q(L_4)/L_4\nsub P/L_4$ meets
+  $Z(P/L_4)$ nontrivially. That yields $x$ with $\langle L_4,x\rangle\nsub P$
+  abelian of order $7^6$; in case (b) it is elementary abelian by
+  Remark~\ref{rem:exp}. This contradicts \eqref{eq:31}.
+\item Therefore $b\mapsto(x\mapsto[x,b])$ embeds $B/(B\cap L_4)$ into
+  $\Hom(L_4/(B\cap L_4),Z_0)$, which has order at most $|L_4/(B\cap L_4)|$.
+\item So $|B|\le|L_4|=7^5$, a contradiction.
+\end{itemize}
+Hence $L_4\le Z(Q)$, so $\gam_4(Q)\le Z(Q)$ and $\gam_5(Q)=1$.
+\end{proof}
+
+By Remark~\ref{rem:exp}, in case (b) the group $Q$ has exponent $7$ (it now has
+class at most $4<7$).
+
+\section{Class at most two}\label{sec:class2}
+
+If $Q$ has class at most $2$, apply Proposition~A with $T=Q$ and $H=P$ acting by
+conjugation. This gives an admissible $P$-invariant subgroup of order $7^6$,
+contradicting \eqref{eq:31}. More generally, we shall use:
+
+\begin{lemma}\label{lem:class2}
+No subgroup $T\nsub P$ with $T\le Q$ of class at most $2$ contains an admissible
+subgroup of order at least $7^6$.
+\end{lemma}
+
+\begin{proof}
+Such a subgroup would contain an admissible subgroup of order exactly $7^6$
+\ref{F1}, and Proposition~A, applied to $T$ with $H=P$ acting by conjugation,
+would give an admissible subgroup of order $7^6$ normal in $P$, contradicting
+\eqref{eq:31}.
+\end{proof}
+
+\section{Class three}\label{sec:class3}
+
+This is the argument of \cite[Section~2]{GCL}, which is valid verbatim for
+$p=7$. Assume $Q$ has class $3$. Put $Z=Z(Q)$, $D=Q'Z$ and
+$C=[D,Q]=\gam_3\le Z$. Then $D$ is abelian, admissible (in case (b), $Q$ has
+exponent $7$) and normal in $P$, so $\lam(D)\le 5$.
+
+\step{$C$ is noncyclic.} Let $T=C_Q(D)$. Then $T$ has class at most $2$, because
+$T'\le D\cap T\le Z(T)$. The map $b\mapsto(d\mapsto[d,b])$ embeds
+$B_0/(B_0\cap T)$ into $\Hom(D/(B_0\cap D),C)$. If $C$ were cyclic, this would
+give $|B_0:B_0\cap T|\le|D:B_0\cap D|$. Then the abelian group
+$(B_0\cap T)D\le T$ would have order at least $7^6$, contradicting
+Lemma~\ref{lem:class2}. So $C$ is noncyclic and $\lam(Z)\ge 2$.
+
+\step{The middle layer.} Put $S=D/Z$, $V=Q/D$ and $S_i=((B_i\cap D)Z)/Z$.
+\begin{itemize}
+\item The commutator induces an alternating biadditive map
+  $\alpha\colon V\times V\to S$.
+\item $S=\sum_{i<j}[B_i,B_j]Z/Z$, and $[B_i,B_j]Z/Z\le S_i\cap S_j$.
+\item $S\ne 0$: otherwise $D=Z$, so $Q'\le Z$ and $Q$ has class at most $2$.
+\item Each $S_i$ is proper. Otherwise all are equal to $S$, $D$ centralises
+  every $B_j$, and the class is at most $2$.
+\item The orbit of $S_0$ under $\langle g\rangle$ has size $1$ or $7$. If
+  $\lam(S_i)\le 1$, both sizes contradict the generation of $S$. So
+  $\lam(S_i)\ge 2$ and $\lam(S)\ge 3$.
+\item With $\lam(D)\le 5$ this forces $\lam(Z)=2$, $\lam(S)=3$, $\lam(S_i)=2$
+  and $\lam(D)=5$. Also $C=Z\cong C_7^2$, and $S$ is elementary because
+  $D^7\le Z$ (since $[D,Q]\le Z$ is central of exponent $7$,
+  $[d^7,q]=[d,q]^7=1$ for $d\in D$, $q\in Q$; cf.\ \cite[Section~2]{GCL}).
+\end{itemize}
+
+\step{Evaluation.} $C_Q(D)=D$: otherwise $C_Q(D)$, which has class at most $2$,
+contains the abelian subgroup $\langle D,x\rangle$ for any
+$x\in C_Q(D)\setminus D$; it has order at least $7^6$ and is admissible (by
+Remark~\ref{rem:exp} in case (b)). Since $C_Q(D)\nsub P$ has class at most $2$,
+this contradicts Lemma~\ref{lem:class2}. Hence $\theta\colon V\to\Hom(S,Z)$,
+$\theta(v)(s)=[v,s]$, is injective and linear.
+\begin{itemize}
+\item Write $S_i=\ker\ell_i$ and $V_i=B_iD/D$. Then
+  $\theta(V_i)\subseteq Z\otimes\langle\ell_i\rangle$, while
+  $\dim V_i\ge 6-4=2$. So $\theta(V_i)=Z\otimes\langle\ell_i\rangle$.
+\item The $S_i$ are seven distinct planes. If the $\ell_i$ spanned only a
+  $2$-dimensional space, all pairwise intersections would be one common line. So
+  the $\ell_i$ span $S^*$, and $V=\Hom(S,Z)=Z\otimes S^*$.
+\end{itemize}
+
+\step{Jacobi.} In class $3$, the Hall--Witt identity gives
+$\theta(x)\alpha(y,z)+\theta(y)\alpha(z,x)+\theta(z)\alpha(x,y)=0$. Choose a
+basis $e_1,e_2$ of $Z$, and write $X_a=e_1\otimes a$, $Y_b=e_2\otimes b$.
+\begin{itemize}
+\item Components of this identity give $\alpha(X_a,X_c)=\alpha(Y_a,Y_c)=0$.
+\item They also show that $F(a,b,c):=c(\alpha(X_a,Y_b))$ is a symmetric
+  trilinear form on $S^*$.
+\item $F\ne 0$, because $\alpha$ is onto. Since $3!$ is invertible in $\F$,
+  $f(a)=F(a,a,a)$ is a nonzero ternary cubic.
+\end{itemize}
+
+\step{The contradiction.} $V_i$ is isotropic, so $F(\ell_i,\ell_i,\cdot)=0$ and
+each $[\ell_i]$ is a singular point of $f$.
+\begin{itemize}
+\item On the line through two of these points, $f$ restricts to a binary cubic
+  all of whose coefficients vanish. So every secant line divides $f$.
+\item Seven distinct points spanning the plane have at least $4$ distinct
+  secants: take a triangle, then join a fourth point to a suitable vertex.
+\item A nonzero cubic cannot have four distinct linear factors.
+\end{itemize}
+This contradiction excludes class $3$.
+
+\section{Class four}\label{sec:class4}
+
+Assume $Q$ has class $4$. Put $Z=Z(Q)$ and $A=\gam_3Z$. Then $A$ is abelian,
+since $[\gam_3,\gam_3]\le\gam_6=1$. It is characteristic in $Q$, hence normal in
+$P$, and admissible. So $|A|\le 7^5$.
+
+\begin{lemma}\label{lem:61}
+$|A|\ne 7^5$.
+\end{lemma}
+
+\begin{proof}
+If $|A|=7^5$, then $C_Q(A)=A$, by the argument in the proof of Proposition~B.
+But $[\gam_2,\gam_3]\le\gam_5=1$, so $\gam_2\le C_Q(A)=\gam_3Z$. Then
+$\gam_3=[\gam_2,Q]\le[\gam_3Z,Q]=\gam_4$, so $\gam_3=\gam_4$ and
+$\gam_4=[\gam_4,Q]=\gam_5=1$. Contradiction.
+\end{proof}
+
+So $|A|\le 7^4$. Since $Z\ne 1$, the group $S:=A/Z$ has $|S|\le 7^3$. Also
+$S\ne 1$: otherwise $A\le Z$, so $\gam_4=[A,Q]=1$ and $Q$ has class at most $3$.
+
+\subsection{Configuration}\label{sec:62}
+Put $S_i=((A\cap B_i)Z)/Z$.
+\begin{itemize}
+\item \emph{Generation.} By \ref{F2}, $\gam_3$ is generated modulo $\gam_4\le Z$
+  by commutators $[a_1,a_2,a_3]$ with $a_l\in B_{i_l}$. These are trivial unless
+  the labels are distinct, and otherwise they lie in
+  $B_{i_1}\cap B_{i_2}\cap B_{i_3}$. So $S$ is the sum of the triple
+  intersections $S_i\cap S_j\cap S_k$.
+\item \emph{Properness.} If some $S_i=S$, then every $S_j=S$. Then every $B_j$
+  centralises $A$, so $A\le Z$ and $\gam_4=1$. Hence each $S_i$ is proper.
+\item \emph{Frattini quotient.} Pass to $\Sb=S/\Phi(S)$, of dimension
+  $\delta\le 3$. The images $\Sb_i$ are proper (Burnside's basis theorem), and
+  $\Sb$ is the sum of their triple intersections.
+\item \emph{Orbit.} $g$ acts on $\Sb$ by a unipotent map $u$, and
+  $\Sb_{i+1}=u\Sb_i$. The orbit of $\Sb_0$ has size dividing $7$, since
+  $g^7\in M$ normalises $B_0$. Size $1$ would give $\Sb\subseteq\Sb_0$, which is
+  impossible. So the $\Sb_i$ are seven distinct proper subspaces of the same
+  dimension.
+\end{itemize}
+
+\subsection{Contradiction}\label{sec:63}
+If $\dim\Sb_i\le 1$, distinct ones meet in $0$, so $\Sb=0$, which is
+impossible. So $\delta=3$ and $\Sb_i=\ker\ell_i$ are distinct planes, with
+$[\ell_{i+1}]=v[\ell_i]$ for the unipotent contragredient map $v=u^{-T}$. By
+Lemma~\ref{lem:conic}, one of two things happens.
+\begin{itemize}
+\item All $\ell_i$ lie in a $2$-dimensional subspace. Then all $\Sb_i$ contain
+  one common line, every triple intersection lies in it, and $\Sb$ is at most a
+  line. Impossible.
+\item Any three $\ell_i$ are linearly independent. Then every triple
+  intersection is $0$ and $\Sb=0$. Impossible.
+\end{itemize}
+So class $4$ is impossible.
+
+\section{Conclusion}\label{sec:conclusion}
+
+By Proposition~B, $Q$ has class at most $4$. Sections~\ref{sec:class2},
+\ref{sec:class3} and~\ref{sec:class4} exclude classes $\le 2$, $3$ and $4$
+respectively. So there is no minimal counterexample, and the Main Theorem holds.
+\qed
+
+\begin{remark}[where $p=7$ and $n=6$ are used]
+\leavevmode
+\begin{itemize}
+\item Two $4$-subsets of seven labels meet, so $L_4$ is abelian.
+\item $|L_4|\le 7^{n-1}=7^5$ is played against the rotation bounds $7^6$ and
+  $7^7$ (Lemma~\ref{lem:33}) and against the chain bound $7^4\cdot|Z_0|$
+  (Proposition~B).
+\item $\lam(D)\le 5$ in class $3$, and $|A|\le 7^5$ in class $4$.
+\item $3!$ is invertible in $\F$ (class $3$), and so is $2$
+  (Lemma~\ref{lem:conic}).
+\item Interpolation needs degree at most $6=p-1$, and the case thresholds in
+  Proposition~A are tuned to $r=6-m$.
+\end{itemize}
+\end{remark}
+
+\begin{remark}[the cases $n=5$ and $n=7$]
+The case $n=5$ for $p=7$ is due to Konvisser and Jonah \cite{KJ}. An independent
+referee observed that the present method can probably also be adapted to
+reprove it; we haven't checked this. The case $n=7$ (with $p=7$) is a different
+story. The argument of Lemma~\ref{lem:33} still shows that $L_5=L_6=L_7$ is
+central in $Q$, but the class-two replacement and the exclusion of classes $3$,
+$4$ and $5$ require new ideas; the case remains open.
+\end{remark}
+
+Through a minimal counterexample, its intersection filtration and three
+class-by-class exclusions, the Main Theorem settles the case $n=6$ for $p=7$ and
+leaves $n=7$ as the only open case for that prime. Looking back at the
+seven-hour clock of the introduction, two of the new steps are exactly the ones
+that use its symmetry: the label lemma picks the four hours that build a chain of length
+four in Proposition~B, and in class four the turning of the clock places the
+seven points either in a pencil or on a conic, where the triple intersections
+are too small to generate the third term of the lower central series. Of
+course, the first remark above shows how closely the argument is tied to $p=7$
+and $n=6$, and nothing here is claimed for other values.
+
+Two questions remain. The first is $n=7$ for $p=7$, the last case for this
+prime, which (as the second remark explains) needs new ideas. The second is the window
+$n=(p+3)/2,(p+5)/2,(p+7)/2$ for $p\ge 11$, which the Notebook lists as open and
+which this paper doesn't touch. From here we hope that others will take up the
+case $n=7$, whether by extending the present framework or by a different idea
+altogether, and we'd welcome any correction or simplification of the arguments
+above.
+
+\section*{Acknowledgements}
+In the interest of full transparency, we want to be clear about how this paper
+was made. The proof was developed with substantial assistance from an AI system
+(Claude, by Anthropic). The argument was checked by three independent AI
+referees, each of which re-derived every step and wrote its own verification
+scripts, and the finite lemmas were checked by exact computation over $\F$
+(Appendix~\ref{app:checks}). The manuscript has not yet been checked by an
+independent human expert in finite group theory, and the authors take responsibility for
+its content. Finally, we thank Gong, Chen and Li, whose paper \cite{GCL}
+provided the framework used here; this work builds directly on theirs.
+
+\appendix
+\section{Computational checks}\label{app:checks}
+
+The proof above is complete without computer assistance. As an independent
+safeguard, the finite statements it uses were checked by exact computation. All
+scripts are short, single-threaded Python~3 programs using only the standard
+library and exact integer arithmetic modulo $7$; no floating point is used. All
+scripts, with the outputs of our runs, are included as ancillary files with
+this paper; paths below are relative to that directory. The scripts were
+run on 2 December 2026 through a resource-limited job runner (one core, at most
+ten minutes per job) and re-run on 3 December 2026 with identical results; each
+takes seconds.
+
+\subsection{Author's checks (\texttt{scripts/})}
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{scripts/check\_interp.py}: an independent check of hypothesis~(ii)
+  of Lemma~\ref{lem:interp} in the cases where Proposition~A uses it, made
+  without using Lemmas~\ref{lem:vanishing} or~\ref{lem:block7}. For every Jordan
+  type of $h_V$ with parts at most $7$ and every Jordan type of $h_W$, in the
+  ranges $m=2$, $d\le 9$; $m=3$, $d\le 7$; $m=4$, $d\le 5$, it computes over $\F$
+  the whole space of $h$-equivariant alternating maps $V\times V\to W$ and checks
+  that $\max\{u+w:\beta(x_{i+u},y_{j+w})\ne 0\}\le 6$ for all distinct Jordan
+  basis vectors. Result: $408$ cases, $0$ failures. It also checks that
+  $\ker D^4$ is isotropic for the types $(8)$, $(9)$, $(8,1)$ with $m=2$ (both
+  Jordan types of $h_W$): true. Sensitivity controls: for $m=3$, $V=(7)$,
+  $W=(3)$ the worst value is exactly $6$; the excluded type $(7,7)$ with $m=2$
+  gives $7$, so the test can fail.
+\item \texttt{scripts/check\_small.py}: Lemma~\ref{lem:gamma}, exhaustively over
+  $\Z/7$; the determinant claim of Lemma~\ref{lem:conic} for all triples of
+  distinct elements of $\F$; and the support chains used in
+  Lemma~\ref{lem:33} (lengths $6$ and $7$). All true.
+\item \texttt{scripts/acyclic.py} (exploratory): shows that the plain rotation
+  chain alone cannot handle class $4$, which is why Section~\ref{sec:class4}
+  uses the conic argument instead.
+\end{enumerate}
+(The scripts \texttt{interp\_lib.py}, \texttt{survey\_n7.py},
+\texttt{m5\_block6.py} in the same directory concern the open case $n=7$ and are
+not used in this paper.)
+
+\subsection{First referee's checks (\texttt{referee/})}
+Written from scratch by the first AI referee.
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{referee/indep\_interp.py}: computes the space of $h$-equivariant
+  alternating maps as a kernel, and checks Step~2 of Lemma~\ref{lem:interp}
+  directly: the coefficients of $t^k$, $k\ge 7$, in
+  $\beta(h(t)e_a,h(t)e_b)$ vanish. Result: $186+132+90$ cases (for $m=2,3,4$),
+  $0$ failures; the control $(7,7)$, $W=(2)$ has degree $7$. It also checks
+  that $\ker D^4$ is isotropic for $(8)$, $(9)$, $(8,1)$, $m=2$.
+\item \texttt{referee/indep\_comb.py}: the class-four configurations of
+  Section~\ref{sec:class4} with $\delta=3$: for each of the three conjugacy-class
+  representatives $u$ of unipotent elements of $\mathrm{GL}_3(\F)$ and each
+  subspace $\Sb_0$ of dimension $1$ or $2$ whose $u$-orbit has size $7$ ($210$
+  such pairs), the triple intersections span $\Sb$ in none of them, while as a
+  sanity check the pairwise intersections span in $49$; an independent count
+  over all $343$ upper unitriangular $u$ (see the second referee's checks) gives $111{,}132$ configurations
+  ($37{,}044$ pencils and $74{,}088$ conics), again with no spanning case; the existence of a chain of length four
+  in Proposition~B, exhaustively; the degrees of the $c_k$ in
+  Lemma~\ref{lem:block7} (exactly $6,5,\dots,0$); and the rotation chains of
+  Lemma~\ref{lem:33}.
+\end{enumerate}
+
+\subsection{Second referee's checks (\texttt{referee/ref2/})}
+Written from scratch by the second AI referee; \texttt{ff.py} is a small library
+for exact linear algebra over $\F$.
+\begin{enumerate}[label=(\arabic*)]
+\item \texttt{referee/ref2/planted.py}: an end-to-end test of the linear-algebra
+  content of Proposition~A for cyclic $H=\langle h\rangle$. For a Jordan type of
+  $h_V$ and of $h_W$ it samples $h$-equivariant alternating maps $\beta$ for
+  which a random (generally non-invariant) $r$-subspace is isotropic, enumerates
+  all $h$-invariant $r$-subspaces, and checks that one of them is isotropic.
+  Result: $66$ type pairs, about $800$ maps $\beta$, $0$ failures. In $5$ of the $66$ pairs only one of the invariant subspaces is
+  isotropic, so the test is not vacuous there; in $16$ pairs there is only one
+  invariant subspace, and those runs test nothing.
+  The batch of runs is recorded in \texttt{referee/ref2/batch.out}.
+\item \texttt{referee/ref2/small.py}: Lemma~\ref{lem:conic} exhaustively over all
+  upper unitriangular $v$ (every unipotent map is conjugate to one) and all
+  $\ell_0$: $111{,}132$ configurations with seven distinct points ($37{,}044$
+  pencils and $74{,}088$ conics), $0$ violations; and the chain of
+  Proposition~B, exhaustively, $0$ failures.
+\end{enumerate}
+
+\subsection{Third referee's checks and an independent re-verification}
+A third AI referee (\texttt{referee/ref3/}) and a separate verification pass
+(\texttt{verify3/}, written without reference to any of the scripts above) again
+computed the spaces of equivariant alternating maps from scratch. They confirm
+Lemma~\ref{lem:vanishing} ($1056$ type pairs at $p=7$, $d\le 9$, $m\le 4$, and
+also at $p=5,11$), hypothesis~(ii) of Lemma~\ref{lem:interp} in the $408$ cases
+above, Lemma~\ref{lem:block7} for $W=(3),(2,1),(1,1,1)$ (it fails for $W=(4)$),
+the long-block cases $(8)$, $(9)$, $(8,1)$, Lemma~\ref{lem:conic} by a second
+method (all $117{,}649$ unipotent $3\times3$ matrices over $\F$ and all $57$
+points), the facts used in the class-three argument (every ternary quadratic
+form over $\F$ has a nontrivial zero; seven points spanning the plane have at
+least four secants), and the label and chain lemmas. Every check has a negative
+control (another prime, or a dropped hypothesis) that fails as expected.
+Results: $0$ failures. The group-theoretic arguments are not machine-checked.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ber}
+Y.~Berkovich,
+\emph{On subgroups and epimorphic images of finite $p$-groups},
+J. Algebra \textbf{248} (2002), no.~2, 472--553.
+\href{https://doi.org/10.1006/jabr.2001.8790}{doi:10.1006/jabr.2001.8790}.
+
+\bibitem{GlExist}
+G.~Glauberman,
+\emph{Existence of normal subgroups in finite $p$-groups},
+J. Algebra \textbf{319} (2008), no.~2, 800--805.
+\href{https://doi.org/10.1016/j.jalgebra.2006.08.037}{doi:10.1016/j.jalgebra.2006.08.037}.
+
+\bibitem{Gl}
+G.~Glauberman,
+\emph{A $p$-group with no normal large abelian subgroup},
+in: Character Theory of Finite Groups, Contemp. Math. \textbf{524},
+Amer. Math. Soc., Providence, RI, 2010, 61--65.
+\href{https://doi.org/10.1090/conm/524/10345}{doi:10.1090/conm/524/10345}.
+
+\bibitem{GCL}
+L.~Gong, J.~Chen and B.~Li,
+\emph{Normal abelian subgroups of order $5^6$ in finite $5$-groups},
+preprint, arXiv:2611.34205 [math.GR], 25 November 2026.
+\url{https://arxiv.org/abs/2611.34205}.
+
+\bibitem{Hup}
+B.~Huppert,
+\emph{Endliche Gruppen I},
+Grundlehren der mathematischen Wissenschaften \textbf{134},
+Springer-Verlag, Berlin, 1967.
+
+\bibitem{KN}
+E.~I. Khukhro and V.~D. Mazurov (eds.),
+\emph{Unsolved Problems in Group Theory. The Kourovka Notebook}, No.~21,
+arXiv:1401.0300v51 [math.GR], 30 November 2026.
+\url{https://arxiv.org/abs/1401.0300}.
+
+\bibitem{KJ}
+M.~Konvisser and D.~Jonah,
+\emph{Counting abelian subgroups of $p$-groups. A projective approach},
+J. Algebra \textbf{34} (1975), 309--330.
+\href{https://doi.org/10.1016/0021-8693(75)90186-6}{doi:10.1016/0021-8693(75)90186-6}.
+
+\bibitem{Serre}
+J.-P.~Serre,
+\emph{A Course in Arithmetic},
+Graduate Texts in Mathematics \textbf{7}, Springer-Verlag, New York, 1973.
+
+\end{thebibliography}
+
+\end{document}

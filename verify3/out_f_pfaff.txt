@@ -1,0 +1,1 @@
+nonzero z with Pf(z)=0: 17100; expected #planes*(p-1) = 2850*6 = 17100; failures of 'decomposable with plane = annihilator': 0

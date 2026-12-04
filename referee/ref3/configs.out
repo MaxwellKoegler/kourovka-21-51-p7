@@ -1,0 +1,9 @@
+CONIC: configurations with 7 distinct points 111132 pencils 37044 conics 74088 conic-case violations (three dependent) 0
+  (rank of l's, dim span of triple intersections): {(2, 1): 37044, (3, 0): 74088}
+  (rank of l's, dim span of pairwise intersections): {(2, 1): 37044, (3, 3): 74088}
+LABEL/PROPB: lemma ok True  Prop B failures 0
+ROT: size-2 chains ok True
+CUBIC: 4-sets {e1,e2,e3,q}: 54  max dim of cubics singular at all 4 points: 0 (expect 0)
+  control, 3 collinear points: dim = 3 (expect >0)
+  control, 3 frame points: dim = 1 (expect >0)
+ALL OK [True, True, True, True]

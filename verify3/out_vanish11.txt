@@ -1,0 +1,1 @@
+vanishing p=11, d<=8, m<=4: 726 (V,W) type pairs, 0 violations; bound lowered by 1 is violated in 154 pairs (negative control)

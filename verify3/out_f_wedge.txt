@@ -1,0 +1,2 @@
+Lambda^r(h) upper unitriangular in lex order (d<=6, all r, 5 random unipotent upper-tri h each): True
+control: same matrix in reversed order has nonzero below-diagonal entries: True

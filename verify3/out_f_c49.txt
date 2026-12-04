@@ -1,0 +1,2 @@
+(C49)^2, pairing det mod 49: max order of isotropic 2-generated subgroup = 49 (paper: <= 49)
+control: pairing det mod 7 (only 7-torsion values): max isotropic order = 343

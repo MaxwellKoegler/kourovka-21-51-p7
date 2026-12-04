@@ -1,0 +1,1 @@
+Heisenberg (V=F7^2, W=F7, beta=det): associative(sampled triples) True, inverses True, exponent 7 True, [x,y]=(0,beta) True, commutators central True

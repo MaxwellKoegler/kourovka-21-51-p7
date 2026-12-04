@@ -1,0 +1,2 @@
+p=7: dim solution space 10 (Sym^3 of 3-dim: 10); alpha(X,X)=0: True, alpha(Y,Y)=0: True; F symmetric: True; rank(alpha->F) = 10; rank(alpha->cubic f) = 10
+p=3: dim solution space 10 (Sym^3 of 3-dim: 10); alpha(X,X)=0: True, alpha(Y,Y)=0: True; F symmetric: True; rank(alpha->F) = 10; rank(alpha->cubic f) = 3
