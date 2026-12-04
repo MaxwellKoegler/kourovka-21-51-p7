@@ -9,12 +9,12 @@ Problem 21.51 of the Kourovka Notebook, posed by Glauberman, asks when a finite 
 The proof is complete without computer assistance. As an independent safeguard, every finite lemma it uses was also checked by exact computation over the field with 7 elements, several times over, by separately written programs:
 
 - `scripts/`: the original checks (Lemmas 3.2–3.5 and the label lemma);
-- `referee/`, `referee/ref2/`, `referee/ref3/`: checks written from scratch by three independent referees;
+- `referee/`, `referee/ref2/`, `referee/ref3/`: further checks, each written from scratch;
 - `verify3/`: a further independent re-verification, with negative controls.
 
 Each script uses only the Python 3 standard library and runs in seconds; the `.out` and `out_*.txt` files are the outputs of our runs. The paper's appendix describes what each one checks.
 
-The proof was developed with substantial AI assistance and checked by independent AI referees and exact computation, as described in the paper's acknowledgements. It hasn't yet been checked by an independent human expert, so corrections and questions are very welcome: open an issue or email the addresses in the paper.
+An AI system was used in developing and checking the proof (see the paper's acknowledgements). It hasn't yet been read by an independent human expert, so corrections and questions are very welcome: open an issue or email the addresses in the paper.
 
 ## Citing and license
 
