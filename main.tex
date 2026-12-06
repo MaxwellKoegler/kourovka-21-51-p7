@@ -24,6 +24,7 @@
 \numberwithin{equation}{section}
 
 \newcommand{\F}{\mathbb{F}_7}
+\newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\lam}{\lambda}
 \newcommand{\gam}{\gamma}
@@ -74,7 +75,7 @@ conjugated subgroup so that its normal closure is as small as possible; this
 rules out classes three to five and reduces class two to forty Jordan types of a
 single element, which we then close by counting invariant isotropic subspaces
 modulo $7$. The finite lemmas used in both proofs were checked by exact
-computation.
+computation, and the Main Theorem is formally verified in Lean~4 with Mathlib.
 \end{abstract}
 
 \subjclass[2020]{Primary 20D15; Secondary 20D30, 20F14}
@@ -1653,6 +1654,14 @@ $106=57+49$ or $400=1+7+49+343$, and the other classes have size $49$ or $343$;
 we have no conceptual explanation of this pattern.
 \end{remark}
 
+\section{Formal verification}\label{sec:lean}
+
+The Main Theorem is formally verified in the proof assistant Lean~4 (version 4.37.0-rc2) with the Mathlib library. The formal statement asserts, for $n\in\{6,7\}$ and every group $P$ that is finite and a $7$-group in the sense of Mathlib, that if $P$ has an abelian (respectively elementary abelian) subgroup $A$ with $|A|=7^n$, then $P$ has a normal abelian (respectively normal elementary abelian) subgroup of order exactly $7^n$; here ``elementary abelian'' means abelian with $x^7=1$ for every $x$. The statement quantifies over groups in Lean's lowest universe, which is harmless because every finite group is isomorphic to one there. Corollary~\ref{cor:main} is not formalized.
+
+For $n=7$ the formal proof follows Sections~\ref{sec:n7setup}--\ref{sec:n7class2}: minimal configurations, the top layers of the filtration, the exclusion of classes five, four and three, and in class two the interpolation lemma, the Jordan-types lemma and the count of Lemma~\ref{lem:N}. In a few places it takes a different route: Lemma~\ref{lem:interp} is proved by a degeneration argument with polynomial matrices instead of Plücker coordinates; in class three the plane-cubic, secant-line and binary and ternary cubic arguments are replaced by further applications of Lemma~\ref{lem:X12}; and the orbit and conic case analysis of class four is replaced by a single lemma about unipotent maps $u$ with $(u-1)^3=0$. For $n=6$ the formal proof does not follow Sections~\ref{sec:propA}--\ref{sec:class4}; instead it runs the minimal-configuration argument of the case $n=7$ with $n=6$, which turns out to suffice. So the theorem is verified for $n=6$, but Proposition~A, Proposition~B in the form proved here, and the class-two and class-three arguments of Sections~\ref{sec:class2} and~\ref{sec:class3} are not themselves machine-checked. No error was found in any part of the paper.
+
+The trusted base consists of Lean's kernel, the three standard axioms of Mathlib (propositional extensionality, choice and quotient soundness), and six finite computations evaluated with \code{native\_decide}, which relies on Lean's compiler: the checks behind Lemmas~\ref{lem:types}, \ref{lem:N}, \ref{lem:orbitplanes}, \ref{lem:X12} (two checks) and~\ref{lem:X3}. Each is connected to the corresponding mathematical statement by a soundness theorem that is checked by the kernel. No step uses \code{sorry} or any further axiom. An independent audit compared the formal statement with the Main Theorem and checked it on examples. The Lean source, about $14000$ lines, is available at \url{https://github.com/MaxwellKoegler/kourovka-21-51-p7}.
+
 \section{Conclusion}\label{sec:conclusion}
 
 For $n=6$, Proposition~B bounds the class of $Q$ by $4$, and
@@ -1731,7 +1740,8 @@ we'd welcome any correction or simplification of the arguments above.
 \section*{Acknowledgements}
 We used an AI system (Claude, by Anthropic) in developing and checking this
 proof, and the finite lemmas were also checked by exact computation
-(Appendix~\ref{app:checks}). The paper has not yet been read by an independent
+(Appendix~\ref{app:checks}) and the Main Theorem is formally verified in Lean
+(Section~\ref{sec:lean}). The paper has not yet been read by an independent
 human expert, and the authors take full responsibility for its content. We thank
 Gong, Chen and Li, whose framework this work builds on directly.
 
